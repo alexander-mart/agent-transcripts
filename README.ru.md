@@ -23,3 +23,10 @@
 
 ## Зависимости
 `bash`, `jq`, `zstd`, `bb`, `xclip` (опционально, для автокопирования пути).
+
+## Установка
+```bash
+mkdir -p ~/.local/bin
+cp pi-last pi-sub-last bb-last ~/.local/bin/
+chmod +x ~/.local/bin/{pi-last,pi-sub-last,bb-last}
+```

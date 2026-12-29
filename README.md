@@ -23,3 +23,10 @@ Argument `N` (defaults to `1`) works like `HEAD~N`: `1` is the current/latest se
 
 ## Dependencies
 `bash`, `jq`, `zstd`, `bb`, `xclip` (optional, for clipboard copy).
+
+## Installation
+```bash
+mkdir -p ~/.local/bin
+cp pi-last pi-sub-last bb-last ~/.local/bin/
+chmod +x ~/.local/bin/{pi-last,pi-sub-last,bb-last}
+```
