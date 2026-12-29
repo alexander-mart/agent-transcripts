@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SESSIONS_DIR="${PI_CODING_AGENT_SESSION_DIR:-$HOME/.pi/agent/sessions}"
+OUT_DIR="${TRANSCRIPT_OUT_DIR:-$HOME/.cache/transcripts}"
+mkdir -p "$OUT_DIR"
+FILE=$(ls -t "$SESSIONS_DIR"/*/*.jsonl 2>/dev/null | sed -n "${1:-1}p")
+[ -n "$FILE" ] || { echo "Сессия Pi №${1:-1} не найдена" >&2; exit 1; }
+REPO=$(head -n1 "$FILE" | jq -r '.cwd // empty' | xargs -r basename)
+OUT="$OUT_DIR/pi-${REPO:-session}-$(basename "$FILE" .jsonl).json"
+jq -sc '.' "$FILE" > "$OUT"
+if [ -n "${DISPLAY:-}" ] && command -v xclip >/dev/null; then printf '%s' "$OUT" | xclip -selection clipboard 2>/dev/null || true; fi
+echo "$OUT"

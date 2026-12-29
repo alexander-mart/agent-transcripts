@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+OUT_DIR="${TRANSCRIPT_OUT_DIR:-$HOME/.cache/transcripts}"
+mkdir -p "$OUT_DIR"
+ID=$(bb thread list --json | jq -r "sort_by(.updated_at) | reverse | .[$(( ${1:-1} - 1 ))].id // empty")
+[ -n "$ID" ] || { echo "Тред bb №${1:-1} не найден" >&2; exit 1; }
+cd "$OUT_DIR"
+bb thread export "$ID" >/dev/null
+OUT="$OUT_DIR/bb-${ID}.json"
+zstd -dc "$OUT_DIR/${ID}.jsonl.zst" | jq -sc '.' > "$OUT"
+rm -f "$OUT_DIR/${ID}.jsonl.zst"
+if [ -n "${DISPLAY:-}" ] && command -v xclip >/dev/null; then printf '%s' "$OUT" | xclip -selection clipboard 2>/dev/null || true; fi
+echo "$OUT"
